@@ -1,25 +1,24 @@
-import './App.css';
-import go from './assets/images.jpg';
+import { HashRouter, Routes, Route } from 'react-router-dom'
+import Header from './components/Header'
+import Home from './pages/Home'
+import About from './pages/About'
+import Work from './pages/Work'
+import Resume from './pages/Resume'
 
 function App() {
-  const yourName = "Samuel";
-  const currentYear = 2026;
-  const favoriteColor = "Blue"; 
   return (
-    <div>
-      <Footer />
-     
-     
-      <h1>Hello, React!</h1>
-      
-      <h2>My name is {yourName}</h2>
-     
-      <p>My favorite color is {favoriteColor}</p>
-    </div>);
+    <HashRouter>
+      <Header />
+      <main className="px-3 py-8 text-center sm:p-8">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/work" element={<Work />} />
+          <Route path="/resume" element={<Resume />} />
+        </Routes>
+      </main>
+    </HashRouter>
+  )
 }
 
-function Footer() {
-  return <img src={go} alt="Company logo" />;
-}
-
-export default App;
+export default App
